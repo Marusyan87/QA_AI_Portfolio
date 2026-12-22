@@ -1,7 +1,7 @@
 import pytest
 
 def verifica_login(email, parola):
-    if not email or not parola:
+    if not email.strip() or not parola.strip():
         return "Date obligatorii"
 
     if "@" not in email:
@@ -16,7 +16,9 @@ def verifica_login(email, parola):
 def test_login_date_valide():
     rezultat = verifica_login("marius@gmail.com", "Test12345")
     assert rezultat == "Date valide"
-
+def test_login_email_cu_spatii():
+    rezultat = verifica_login(" ", "Test12345")
+    assert rezultat == "Date obligatorii"
 
 def test_login_email_invalid():
     rezultat = verifica_login("mariusgmail.com", "Test12345")
@@ -51,3 +53,7 @@ def test_login_parola_exact_8_caractere():
 def test_login_parole_multiple(parola, rezultat_asteptat):
     rezultat = verifica_login("marius@gmail.com", parola)
     assert rezultat == rezultat_asteptat
+
+def test_login_parola_cu_spatii():
+    rezultat = verifica_login("marius@gmail.com", " ")
+    assert rezultat == "Date obligatorii"
