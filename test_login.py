@@ -4,7 +4,7 @@ def verifica_login(email, parola):
     if not email.strip() or not parola.strip():
         return "Date obligatorii"
 
-    if "@" not in email:
+    if "@" not in email or "." not in email.split("@")[-1]:
         return "Email invalid"
 
     if len(parola) < 8:
@@ -57,3 +57,7 @@ def test_login_parole_multiple(parola, rezultat_asteptat):
 def test_login_parola_cu_spatii():
     rezultat = verifica_login("marius@gmail.com", " ")
     assert rezultat == "Date obligatorii"
+
+def test_login_parola_exact_8_caractere():
+    rezultat = verifica_login("marius@gmail.com", "Abcd1234")
+    assert rezultat == "Date valide"
